@@ -6,8 +6,35 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FC20B8552F87FAD70003B3DD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8542F87F8E90003B3DD /* HomeView.swift */; };
+		FC20B8562F87FAF10003B3DD /* Folder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8532F87F8B30003B3DD /* Folder.swift */; };
+		FC20B8582F87FD630003B3DD /* CreateFolderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8572F87FD540003B3DD /* CreateFolderView.swift */; };
+		FC20B85A2F87FF8C0003B3DD /* FolderDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8592F87FF7B0003B3DD /* FolderDetailView.swift */; };
+		FC20B85C2F87FFE70003B3DD /* PasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B85B2F87FFDA0003B3DD /* PasswordView.swift */; };
+		FC20B85E2F8800B40003B3DD /* BiometricService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B85D2F88009C0003B3DD /* BiometricService.swift */; };
+		FC20B8622F88036A0003B3DD /* FileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8612F8803630003B3DD /* FileItem.swift */; };
+		FC20B8672F8804460003B3DD /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8662F8804420003B3DD /* ImagePicker.swift */; };
+		FC20B8692F88049A0003B3DD /* FilePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8682F8804970003B3DD /* FilePicker.swift */; };
+		FC20B86A2F880A220003B3DD /* FileServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8652F8804240003B3DD /* FileServices.swift */; };
+		FC20B86C2F88E5F10003B3DD /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B86B2F88E5E70003B3DD /* KeychainHelper.swift */; };
+		FC20B8742F88E9CA0003B3DD /* FileItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC20B8732F88E9C30003B3DD /* FileItemView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		FC20B8412F87F8440003B3DD /* Developer IOS App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Developer IOS App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC20B8412F87F8440003B3DD /* Developer IOS App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = "Developer IOS App.app"; path = "/Users/tarusheejain/Downloads/Developer IOS App/build/Debug/Developer IOS App.app"; sourceTree = "<absolute>"; };
+		FC20B8532F87F8B30003B3DD /* Folder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folder.swift; sourceTree = "<group>"; };
+		FC20B8542F87F8E90003B3DD /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		FC20B8572F87FD540003B3DD /* CreateFolderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateFolderView.swift; sourceTree = "<group>"; };
+		FC20B8592F87FF7B0003B3DD /* FolderDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderDetailView.swift; sourceTree = "<group>"; };
+		FC20B85B2F87FFDA0003B3DD /* PasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordView.swift; sourceTree = "<group>"; };
+		FC20B85D2F88009C0003B3DD /* BiometricService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricService.swift; sourceTree = "<group>"; };
+		FC20B8612F8803630003B3DD /* FileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileItem.swift; sourceTree = "<group>"; };
+		FC20B8652F8804240003B3DD /* FileServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileServices.swift; sourceTree = "<group>"; };
+		FC20B8662F8804420003B3DD /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		FC20B8682F8804970003B3DD /* FilePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilePicker.swift; sourceTree = "<group>"; };
+		FC20B86B2F88E5E70003B3DD /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		FC20B8732F88E9C30003B3DD /* FileItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileItemView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,17 +59,52 @@
 		FC20B8382F87F8440003B3DD = {
 			isa = PBXGroup;
 			children = (
+				FC20B8522F87F8850003B3DD /* Services */,
+				FC20B8512F87F86B0003B3DD /* ModelViews */,
+				FC20B8502F87F8650003B3DD /* Views */,
+				FC20B84F2F87F85C0003B3DD /* Models */,
 				FC20B8432F87F8440003B3DD /* Developer IOS App */,
-				FC20B8422F87F8440003B3DD /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		FC20B8422F87F8440003B3DD /* Products */ = {
+		FC20B84F2F87F85C0003B3DD /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				FC20B8412F87F8440003B3DD /* Developer IOS App.app */,
+				FC20B8612F8803630003B3DD /* FileItem.swift */,
+				FC20B8532F87F8B30003B3DD /* Folder.swift */,
 			);
-			name = Products;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FC20B8502F87F8650003B3DD /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FC20B8732F88E9C30003B3DD /* FileItemView.swift */,
+				FC20B8682F8804970003B3DD /* FilePicker.swift */,
+				FC20B8662F8804420003B3DD /* ImagePicker.swift */,
+				FC20B85B2F87FFDA0003B3DD /* PasswordView.swift */,
+				FC20B8592F87FF7B0003B3DD /* FolderDetailView.swift */,
+				FC20B8572F87FD540003B3DD /* CreateFolderView.swift */,
+				FC20B8542F87F8E90003B3DD /* HomeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		FC20B8512F87F86B0003B3DD /* ModelViews */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ModelViews;
+			sourceTree = "<group>";
+		};
+		FC20B8522F87F8850003B3DD /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				FC20B86B2F88E5E70003B3DD /* KeychainHelper.swift */,
+				FC20B85D2F88009C0003B3DD /* BiometricService.swift */,
+				FC20B8652F8804240003B3DD /* FileServices.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -95,7 +157,7 @@
 			mainGroup = FC20B8382F87F8440003B3DD;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = FC20B8422F87F8440003B3DD /* Products */;
+			productRefGroup = FC20B8382F87F8440003B3DD;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -119,6 +181,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FC20B85E2F8800B40003B3DD /* BiometricService.swift in Sources */,
+				FC20B8622F88036A0003B3DD /* FileItem.swift in Sources */,
+				FC20B8552F87FAD70003B3DD /* HomeView.swift in Sources */,
+				FC20B85C2F87FFE70003B3DD /* PasswordView.swift in Sources */,
+				FC20B85A2F87FF8C0003B3DD /* FolderDetailView.swift in Sources */,
+				FC20B86A2F880A220003B3DD /* FileServices.swift in Sources */,
+				FC20B86C2F88E5F10003B3DD /* KeychainHelper.swift in Sources */,
+				FC20B8672F8804460003B3DD /* ImagePicker.swift in Sources */,
+				FC20B8692F88049A0003B3DD /* FilePicker.swift in Sources */,
+				FC20B8582F87FD630003B3DD /* CreateFolderView.swift in Sources */,
+				FC20B8562F87FAF10003B3DD /* Folder.swift in Sources */,
+				FC20B8742F88E9CA0003B3DD /* FileItemView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -180,6 +254,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
+				NEW_SETTING = "";
 				ONLY_ACTIVE_ARCH = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -235,6 +310,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				NEW_SETTING = "";
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
@@ -244,22 +320,28 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access needed to upload files";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Photo access needed to upload images";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = AppIcon;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
@@ -286,22 +368,28 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access needed to upload files";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Photo access needed to upload images";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = AppIcon;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
