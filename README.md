@@ -1,109 +1,86 @@
-This is my iOS project where I built a **Developer IOS App** using SwiftUI.
-The main idea behind this app is simple to let users **store their personal files safely inside folders with proper security**.
+Hello! 👋
+I’m excited to share my iOS project where I created a Secure Folder App using **SwiftUI**.
 
-I created this project to learn how real apps handle **security, file storage, and authentication** in iOS.
+The idea behind this app is simple yet important to give users a safe place to store their personal files inside folders protected by passwords and biometric authentication. It’s all about **privacy and convenience**.
 
-💡 What this app does
-This app allows users to:
-* Create folders
-* Store files (images, documents, etc.)
-* Protect folders using **password or Face ID**
-* Access files only after proper authentication
+💡 My Thought Process & Approach
+I wanted to build more than just a pretty interface. My goal was to create something that feels like a real, reliable app you’d use daily.
 
-Main Features
-🗂️ Folder Management
-* Create new folders
-* Rename folders
-* Delete folders
-* Convert:
-  * Normal → Secure folder
-  * Secure → Normal folder
+-Clean separation of UI and business logic for maintainability
+-Strong focus on security using Keychain and biometric authentication
+-Practical file storage via FileManager
+-Real-world app behaviors like auto-lock and background security to protect user data
+📂 How the Project is Organized
+🟦 **Models**
+-Folder.swift
+This manages folder details such as its name, whether it’s secure, and if biometrics are enabled. It helps keep everything organized and easy to work with.
 
-🔐 Security Features
+🟩 **Views**
+-HomeView.swift
+This is the main hub where users see all their folders. Here they can open, rename, delete, or toggle folder security. The app also auto-locks folders after 15 seconds of inactivity and when it goes to the background, keeping data safe.
 
-This was the most interesting part of my project:
+-CreateFolderView.swift
+A straightforward screen to create new folders, with options to name them, enable security, and set passwords or biometrics.
 
-* User can set a **custom password**
-* Or enable **Face ID / Touch ID**
-* Folder opens only after successful authentication
+-FolderDetailView.swift
+Inside a folder, users can view files in grid or list formats, add new files from camera, gallery, or file picker, and delete files as needed.
 
-👉 I used:
+-FileItemView.swift
+Displays individual files with either a preview or an icon, making it easy to recognize content at a glance.
 
-* **Keychain** → to store passwords securely (not plain text)
-* **LocalAuthentication** → for Face ID / Touch ID
+-ImagePicker.swift & FilePicker.swift
+These handle selecting images or documents using native iOS tools seamlessly integrated with SwiftUI.
 
-📁 File Handling
+🟨 **Services**
+-KeychainHelper.swift
+Responsible for securely storing passwords so they’re never saved in plain text, adding a strong layer of protection.
 
-Inside each folder, user can:
-* Add files using:
-  * 📸 Camera
-  * 🖼️ Photo Library
-  * 📄 File Picker
-* Files are stored locally using **FileManager**
-* Data remains saved even after restarting the app
+🔐 **Security Features**
+-Passwords securely stored in Keychain
+-Biometric authentication support (Face ID / Touch ID)
+-Auto-lock after inactivity
+Immediate lock when app moves to background
+📦 **Data Storage**
+-Files managed with FileManager
+-Folder metadata saved in UserDefaults for quick access
+🔄 **User Flow at a Glance**
+Create a folder
+Choose if it’s secure or normal
+Add files inside
+Open the folder with authentication if secured
+Auto-lock kicks in after 15 seconds of inactivity
+🎨 **UI Highlights**
+Clean, modern SwiftUI design
+Supports light and dark mode
+Touch feedback animations for a smooth experience
+Card-style folder layout for easy browsing
+🚀 **What I Learned Through Building This**
+Deepened my SwiftUI skills
+Gained hands-on experience with file handling via FileManager
+Implemented secure password storage with Keychain
+Worked with biometric authentication APIs
+Learned how to manage app lifecycle events effectively
+⚠️ **Challenges & How I Overcame Them**
+This project was a fantastic learning journey because I faced and solved several real issues:
 
-🖼️ File Display
-* User can switch between:
-  * Grid view
-  * List view
-* Images show preview thumbnails
-* Other files show icons
+-Folder not opening despite correct password: Fixed by correctly fetching and comparing passwords from Keychain and resetting states after attempts.
+-Biometric authentication not triggering: Added a fallback to password authentication and ensured device capability checks were in place.
+-App icon build errors: Resolved by properly configuring AppIcon assets inside the project.
+-Files not showing after adding: Ensured UI refreshed by reloading file data correctly after additions.
+-Image picker integration issues: Used UIKit bridging with UIViewControllerRepresentable for smooth camera and gallery access.
+-Auto-lock timer glitches: Managed timer lifecycle carefully to ensure it worked as expected.
+💥 **What This Project Demonstrates**
+Practical problem-solving and debugging skills
+Strong understanding of iOS security best practices
+Ability to create user-friendly yet secure applications
+Careful attention to detail and edge cases
+🧪 **How to Try It Yourself**
+Open the project in Xcode
+Select a simulator or a physical device
+Hit Run and explore the app! ▶️
+👩‍💻 **About Me**
+Hi! I’m Anisha Kumari. I’m passionate about learning iOS development and enjoy building apps that solve real problems and keep user data safe.
 
-🔄 Smart Behaviors
-* ⏱️ Folder auto-locks after 15 seconds
-* 🔒 App locks when it goes to background
-* User must authenticate again
+⭐ Thoughts
+This project isn’t just code—it’s a reflection of how secure, thoughtful apps should be built in the real world. I hope it shows my commitment to both user experience and security.
 
-🎨 UI Experience
-
-* Clean and simple design using SwiftUI
-* Light / Dark mode support 🌙☀️
-* Smooth touch effects (bubble animation)
-* Easy to use for beginners
-
-🛠️ Technologies I Used
-* SwiftUI
-* UIKit (for Image Picker)
-* LocalAuthentication
-* FileManager
-* Keychain
-
-📂 Project Structure (Simple View)
-Views → UI screens (Home, Folder, Create)
-Models → Folder data
-Services → Keychain & security logic
-Assets → App icon and resources
-
-🚀 What I Learned
-Through this project, I learned:
-* How to build UI using SwiftUI
-* How to store files locally
-* How to implement **secure authentication**
-* How to handle **app lifecycle events**
-* How to think like a real app developer
-* How to tackale with real app problems while developing the app
-
-🔐 Why this project is special
-
-Instead of just UI, I focused on:
-* Real-world use case (privacy & security)
-* Secure password storage (Keychain)
-* Biometric authentication
-* Auto-lock logic
-
-🧪 How to Run
-1. Open project in Xcode
-2. Select simulator or iPhone
-3. Run the app ▶️
-
-👩‍💻 About Me
-I’m currently learning iOS development and building projects to improve my skills.
-This project is part of my journey to become a better developer 🚀
-
-🌟 Final Note
-This project is not just about making an app,
-it’s about understanding how **real secure apps work behind the scenes**.
-
-👉 Thank you for checking my project 😊
-developer-ios-app
-Secure iOS app using SwiftUI with password &amp; Face ID authentication for safely storing personal files.
