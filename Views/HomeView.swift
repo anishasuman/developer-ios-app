@@ -12,14 +12,10 @@ struct HomeView: View {
 
     @State private var timer: Timer?
     @Environment(\.scenePhase) var scenePhase
-
-    // 🔥 STATES
     @State private var showRename = false
     @State private var renameText = ""
     @State private var tempFolder: Folder?
     @State private var showWrongPassword = false
-
-    // 🌙 DARK MODE
     @AppStorage("isDarkMode") private var isDarkMode = false
 
     let key = "folders_data"
@@ -29,7 +25,7 @@ struct HomeView: View {
         NavigationView {
             VStack {
 
-                // 🔝 HEADER
+    
                 HStack {
                     Text("Folders")
                         .font(.largeTitle)
@@ -37,7 +33,7 @@ struct HomeView: View {
 
                     Spacer()
 
-                    // 🌙 THEME TOGGLE
+                
                     Button {
                         isDarkMode.toggle()
                     } label: {
@@ -48,7 +44,7 @@ struct HomeView: View {
                             .clipShape(Circle())
                     }
 
-                    // ➕ ADD BUTTON
+                    
                     Button {
                         showCreate = true
                     } label: {
@@ -62,7 +58,7 @@ struct HomeView: View {
                 .padding(.horizontal)
                 .padding(.top)
 
-                // 📂 LIST
+    
                 List {
                     ForEach(folders) { folder in
 
@@ -96,7 +92,7 @@ struct HomeView: View {
                         .buttonStyle(PressEffect())
                         .padding(.vertical, 5)
 
-                        // 🔥 CONTEXT MENU
+                    
                         .contextMenu {
                             Button("Rename") {
                                 tempFolder = folder
@@ -114,8 +110,7 @@ struct HomeView: View {
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
             }
-
-            // 🎨 BACKGROUND
+            
             .background(
                 LinearGradient(
                     colors: isDarkMode
@@ -126,17 +121,17 @@ struct HomeView: View {
                 )
             )
 
-            // ➕ CREATE
+        
             .sheet(isPresented: $showCreate) {
                 CreateFolderView(folders: $folders)
             }
 
-            // 📂 OPEN
+
             .sheet(item: $selectedFolder) { folder in
                 FolderDetailView(folder: folder)
             }
 
-            // 🔐 PASSWORD
+    
             .alert("Enter Password", isPresented: Binding(
                 get: { showPasswordForFolder != nil },
                 set: { if !$0 { showPasswordForFolder = nil } }
@@ -164,12 +159,12 @@ struct HomeView: View {
                 }
             }
 
-            // ❌ WRONG PASSWORD
-            .alert("Wrong Password ❌", isPresented: $showWrongPassword) {
+            
+            .alert("Wrong Password", isPresented: $showWrongPassword) {
                 Button("OK", role: .cancel) {}
             }
 
-            // ✏️ RENAME
+    
             .alert("Rename Folder", isPresented: $showRename) {
                 TextField("New Name", text: $renameText)
 
@@ -184,23 +179,23 @@ struct HomeView: View {
                 load()
             }
 
-            // 🔐 AUTO LOCK
+            
             .onChange(of: selectedFolder?.id) { _, _ in
                 startAutoLock()
             }
 
-            // 🔐 BACKGROUND LOCK
+            //BACKGROUND LOCK
             .onChange(of: scenePhase) { _, phase in
                 if phase == .background {
                     selectedFolder = nil
                 }
             }
         }
-        // 🌙 APPLY THEME
+        
         .preferredColorScheme(isDarkMode ? .dark : .light)
     }
 
-    // MARK: OPEN
+    
 
     func openFolder(_ folder: Folder) {
         if folder.isSecure {
@@ -214,7 +209,7 @@ struct HomeView: View {
         }
     }
 
-    // MARK: BIOMETRIC
+    //BIOMETRIC
 
     func biometric(folder: Folder) {
         let context = LAContext()
@@ -239,7 +234,7 @@ struct HomeView: View {
         }
     }
 
-    // MARK: AUTO LOCK
+    
 
     func startAutoLock() {
         timer?.invalidate()
@@ -250,7 +245,7 @@ struct HomeView: View {
         }
     }
 
-    // MARK: DELETE
+
 
     func deleteFolder(at offsets: IndexSet) {
         for index in offsets {
@@ -269,7 +264,7 @@ struct HomeView: View {
         try? FileManager.default.removeItem(at: folderURL)
     }
 
-    // MARK: RENAME
+    
 
     func renameFolder() {
         if let index = folders.firstIndex(where: { $0.id == tempFolder?.id }) {
@@ -286,7 +281,7 @@ struct HomeView: View {
         }
     }
 
-    // MARK: TOGGLE
+
 
     func toggleSecurity(_ folder: Folder) {
         if let index = folders.firstIndex(where: { $0.id == folder.id }) {
@@ -301,15 +296,12 @@ struct HomeView: View {
         }
     }
 
-    // MARK: SAVE
-
     func save() {
         if let data = try? JSONEncoder().encode(folders) {
             UserDefaults.standard.set(data, forKey: key)
         }
     }
 
-    // MARK: LOAD
 
     func load() {
         if let data = UserDefaults.standard.data(forKey: key),
@@ -319,7 +311,7 @@ struct HomeView: View {
     }
 }
 
-// 🌊 BUBBLE TOUCH EFFECT
+
 struct PressEffect: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
