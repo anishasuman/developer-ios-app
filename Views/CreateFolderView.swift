@@ -16,7 +16,7 @@ struct CreateFolderView: View {
         
         VStack(spacing: 25) {
             
-            // 🔝 Top Bar
+            //Top Bar
             HStack {
                 Button("Back") {
                     dismiss()
@@ -28,22 +28,22 @@ struct CreateFolderView: View {
             }
             .padding(.horizontal)
 
-            // 🧾 Title
+            
             Text("Create Folder")
                 .font(.largeTitle)
                 .bold()
                 .padding(.top)
 
-            // 📦 Card UI
+        
             VStack(spacing: 20) {
                 
-                // 📁 Name Field
+    
                 TextField("Folder Name", text: $name)
                     .padding()
                     .background(Color(.systemGray6))
                     .cornerRadius(10)
 
-                // 🔐 Secure Toggle
+
                 HStack {
                     Text("Secure Folder")
                     Spacer()
@@ -51,14 +51,14 @@ struct CreateFolderView: View {
                         .labelsHidden()
                 }
 
-                // 🔑 Password
+                //Password
                 if isSecure {
                     SecureField("Enter Password", text: $password)
                         .padding()
                         .background(Color(.systemGray6))
                         .cornerRadius(10)
 
-                    // 🔐 Biometric
+                    //Biometric
                     HStack {
                         Text("Use Face ID / Touch ID")
                         Spacer()
@@ -73,7 +73,7 @@ struct CreateFolderView: View {
             .cornerRadius(15)
             .shadow(color: .gray.opacity(0.2), radius: 10)
 
-            // 🚀 Create Button
+            
             Button(action: {
                 saveFolder()
             }) {
