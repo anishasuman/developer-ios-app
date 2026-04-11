@@ -16,7 +16,7 @@ struct FolderDetailView: View {
         
         VStack {
 
-            // 🔙 TOP BAR
+            
             HStack {
                 Button("Back") { dismiss() }
                 Spacer()
@@ -24,12 +24,12 @@ struct FolderDetailView: View {
             }
             .padding()
 
-            // 🔘 GRID / LIST TOGGLE
+            // GRID / LIST TOGGLE
             Button(isGrid ? "List View" : "Grid View") {
                 isGrid.toggle()
             }
 
-            // 📂 FILE VIEW
+            // FILE VIEW
             if files.isEmpty {
                 Spacer()
                 Text("No Files")
@@ -56,7 +56,7 @@ struct FolderDetailView: View {
                 }
             }
 
-            // 🔽 BOTTOM BUTTONS
+            
             HStack {
                 Button("Gallery") { showImagePicker = true }
                 Spacer()
@@ -67,7 +67,7 @@ struct FolderDetailView: View {
             .padding()
         }
 
-        // 📸 GALLERY
+        // GALLERY
         .sheet(isPresented: $showImagePicker) {
             ImagePicker(sourceType: .photoLibrary) { image in
                 if let img = image {
@@ -76,7 +76,7 @@ struct FolderDetailView: View {
             }
         }
 
-        // 📷 CAMERA
+        // CAMERA
         .sheet(isPresented: $showCamera) {
             ImagePicker(sourceType: .camera) { image in
                 if let img = image {
@@ -85,7 +85,7 @@ struct FolderDetailView: View {
             }
         }
 
-        // 📄 FILE PICKER
+        //  FILE PICKER
         .sheet(isPresented: $showFilePicker) {
             FilePicker { url in
                 if let fileURL = url {
